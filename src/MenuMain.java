@@ -20,9 +20,12 @@ public class MenuMain {
                     int valor= sc.nextInt();
                     break;
                 case 2:
+                    System.out.println("adsugud");
 
+                    System.out.println();
                     break;
                 default:
+                    System.out.println("opçao invalida");
 
             }
         }while (opcao!=0);
