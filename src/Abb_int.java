@@ -37,4 +37,63 @@ public class Abb_int {
         }return cont;
 
     }
+
+    public boolean consulta(No p, int valor) {
+        if (p != null) {
+            if (p.dado == valor) {
+                return true;
+            } else if (valor < p.dado) {
+                consulta(p.esq, valor);
+            } else {
+                consulta(p.dir, valor);
+            }
+        }
+        return false;
+    }
+
+    public int contaConsulta(No p,int valor, int cont){
+        if (p != null) {
+            cont++;
+            if (p.dado == valor) {
+            } else if (valor < p.dado) {
+                return contaConsulta(p.esq, valor, cont);
+            } else {
+                return contaConsulta(p.dir, valor, cont);
+            }
+        }
+            return cont;
+    }
+
+    public No remove(No p, int info){
+        if (p != null) {
+            if (p.dado == info) {
+                if (p.esq == null && p.dir==null) {
+                    return null;
+                }
+
+                if (p.esq == null) {
+                    return p.dir;
+                }
+            }else {
+                if (p.dir == null) {
+                    return p.esq;
+                } else {
+                    No aux, ref;
+                    ref = p.dir;
+                    aux = p.dir;
+                    while (aux.esq != null) {
+                        ref = p.dir;
+                        aux = p.dir;
+                        return ref;
+                    }
+                }
+            }
+            }else if (info>p.dado){
+                p.esq = remove(p.esq, info);
+            }else{
+                p.dir = remove(p.dir, info);
+            }
+        return p;
+    }
+
 }

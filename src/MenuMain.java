@@ -7,7 +7,7 @@ public class MenuMain {
         Abb_int abb = new Abb_int();
         do{
 
-            System.out.println("0 - SAIR\n"+"1 - Insere um valor na ABB\n"+"2 - Apresenta em ordem os elementos na ABB\n" +"3 - Conta wuantidade de nos\n");
+            System.out.println("0 - SAIR\n"+"1 - Insere um valor na ABB\n"+"2 - Apresenta em ordem os elementos na ABB\n" +"3 - Conta quantidade de nos\n"+"4 - \n"+"5 - \n");
             System.out.println("opcao: ");
             opcao= sc.nextInt();
 
@@ -28,6 +28,20 @@ public class MenuMain {
                 case 3:
                     System.out.println("qtd. de nós:" +abb.contaNos(abb.root, 0));
                     break;
+                case 4:
+                    System.out.println("informe valor a ser pesquisado");
+                    int pesquisa= sc.nextInt();
+                    if (abb.consulta(abb.root, pesquisa)) {
+                        System.out.println("valor foi encontrado");
+                    }else{
+                        System.out.println("valor nao encontrado");
+                    }
+                    break;
+                case 5:
+                    System.out.println("informe valor a ser pesquisado");
+                    int pesquisado= sc.nextInt();
+                    System.out.println("Quantidade de comparacoes: "+abb.contaConsulta(abb.root, pesquisado,0));
+
                 default:
                     System.out.println("opçao invalida");
 
