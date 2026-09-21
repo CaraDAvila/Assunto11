@@ -96,4 +96,17 @@ public class Abb_int {
         return p;
     }
 
+    //integer para voltar como null. abstração
+    public Integer encontraMaximo(){
+            No aux = root;
+
+            if (aux!=null) {
+
+                while (aux.dir != null) {
+                    aux = aux.dir;
+                } return aux.dado;
+            } else
+        return null;
+    }
+
 }
